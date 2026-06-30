@@ -24,7 +24,7 @@ resource "render_web_service" "backend" {
       branch          = "main"
       context         = "./backend"
       dockerfile_path = "./backend/Dockerfile"
-      auto_deploy     = true  # redeploy automático en cada push a main
+      auto_deploy     = false  # el deploy lo dispara GitHub Actions solo si los tests pasan
     }
   }
 

@@ -2,17 +2,16 @@
 FROM node:20-slim AS builder
 
 WORKDIR /app
-COPY package*.json ./
+COPY backend/package*.json ./
 RUN npm ci
 
-COPY tsconfig.json ./
-COPY src ./src
+COPY backend/tsconfig.json ./
+COPY backend/src ./src
 RUN npm run build
 
 # ── Production stage ──────────────────────────────────────────────────────────
 FROM node:20-slim AS runner
 
-# Puppeteer dependencies
 RUN apt-get update && apt-get install -y \
     chromium \
     fonts-liberation \
@@ -36,7 +35,7 @@ ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
 ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
 
 WORKDIR /app
-COPY package*.json ./
+COPY backend/package*.json ./
 RUN npm ci --omit=dev
 
 COPY --from=builder /app/dist ./dist
