@@ -1,0 +1,13 @@
+# Credenciales reales — NUNCA subir al repo
+terraform.tfvars
+
+# Estado de Terraform — contiene recursos creados y posiblemente secretos
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+
+# Directorio de caché de providers descargados
+.terraform/
+
+# Archivos de plan generados con "terraform plan -out=plan.tfplan"
+*.tfplan

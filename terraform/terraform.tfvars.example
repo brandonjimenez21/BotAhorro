@@ -1,0 +1,38 @@
+# Copia este archivo como terraform.tfvars y llena los valores reales.
+# terraform.tfvars está en .gitignore — NUNCA lo subas al repositorio.
+
+# ── Supabase ──────────────────────────────────────────────────────────────────
+# supabase.com → Account → Access Tokens → Generate new token
+supabase_access_token = ""
+
+# supabase.com → Organization settings → Organization ID
+supabase_org_id = ""
+
+# Contraseña que le asignarás a la DB (invéntala, mínimo 12 caracteres)
+db_password = ""
+
+# Project Settings → API → service_role (disponible DESPUÉS del primer apply)
+supabase_service_role_key = ""
+
+# ── Render ─────────────────────────────────────────────────────────────────────
+# dashboard.render.com → Account Settings → API Keys
+render_api_key = ""
+
+# dashboard.render.com → Account Settings → tu User ID (empieza con "usr-")
+render_owner_id = ""
+
+# URL de tu repo en GitHub
+github_repo_url = "https://github.com/tu-usuario/ahorrobot"
+
+# ── WhatsApp Meta Cloud API ────────────────────────────────────────────────────
+whatsapp_token           = ""
+whatsapp_phone_number_id = ""
+whatsapp_verify_token    = "mi_token_secreto_inventado"
+
+# ── Anthropic ──────────────────────────────────────────────────────────────────
+anthropic_api_key = ""
+
+# ── App ────────────────────────────────────────────────────────────────────────
+admin_token  = ""
+nequi_number = "300-XXX-XXXX"
+paypal_link  = "paypal.me/tu-usuario"

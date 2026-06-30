@@ -1,0 +1,37 @@
+{
+  "name": "ahorrobot-backend",
+  "version": "0.1.0",
+  "description": "AhorroBot - Rastreador de finanzas personales via WhatsApp",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "test": "jest --passWithNoTests"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.24.3",
+    "@supabase/supabase-js": "^2.43.5",
+    "axios": "^1.7.2",
+    "dotenv": "^16.4.5",
+    "express": "^5.0.0",
+    "form-data": "^4.0.0",
+    "node-cron": "^3.0.3",
+    "puppeteer": "^22.12.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.14.9",
+    "@types/node-cron": "^3.0.11",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.5",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.5.3"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "testMatch": ["**/tests/**/*.test.ts"]
+  }
+}
