@@ -17,16 +17,16 @@ jobs:
 
     defaults:
       run:
-        working-directory: backend   # todos los comandos corren desde /backend
+        working-directory: backend
 
     steps:
       - name: Checkout código
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 20
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
           cache-dependency-path: backend/package-lock.json
 
@@ -39,9 +39,6 @@ jobs:
       - name: Correr tests
         run: npm test
         env:
-          # El parser.test.ts usa esta key. Si no está, los tests de Haiku
-          # se saltean automáticamente (ver parser.test.ts → it.skip).
-          # Los demás tests (tiers, report) siempre corren.
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
   # ─────────────────────────────────────────────────────────────────────────
@@ -58,7 +55,12 @@ jobs:
     steps:
       - name: Disparar deploy en Render
         run: |
-          curl --fail -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
-        # --fail hace que curl retorne error si Render responde con 4xx/5xx
-        # El RENDER_DEPLOY_HOOK_URL lo obtienes en:
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "RENDER_DEPLOY_HOOK_URL no configurado, saltando deploy."
+            exit 0
+          fi
+          curl --fail -X POST "$DEPLOY_HOOK"
+        env:
+          DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        # RENDER_DEPLOY_HOOK_URL lo obtienes en:
         # Render Dashboard → tu servicio → Settings → Deploy Hook → Generate
